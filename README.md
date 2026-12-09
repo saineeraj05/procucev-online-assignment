@@ -4,6 +4,13 @@ LinguaLive turns microphone audio into text in English, Hindi, or a mix of the t
 
 Built for the Procucev AI real-time transcription assignment.
 
+# Live Demo
+Deployed Application: https://lingualive-476f.onrender.com/
+
+For the best experience, use Google Chrome or Microsoft Edge and allow microphone access.
+
+The application may take a little longer to load initially due to Render's free-tier cold start and the first-time download of browser-based speech recognition models.
+
 ## Run it on Windows
 
 You’ll need Python 3.12, Chrome or Edge, and a microphone. Open PowerShell in the project folder and run:
