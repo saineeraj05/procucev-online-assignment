@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.pytest_cache/
+*.wav
+*.mp3
+*.webm
+*.db
+*.sqlite3
+models/
+.cache/
+instance/

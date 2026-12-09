@@ -1,0 +1,20 @@
+name: Verify transcription and history
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: node --check static/js/recorder.js && node --check static/js/history.js && node --check static/js/whisper-worker.js && node --check static/js/speech-detection.js
+      - run: PYTHONPATH=. python tests/smoke.py
+      - run: PYTHONPATH=. TRANSCRIPTION_ENGINE=server python tests/smoke.py
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng
+      - run: PYTHONPATH=. WHISPER_MODEL=tiny.en python tests/speech.py

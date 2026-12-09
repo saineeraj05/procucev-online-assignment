@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>LinguaLive AI | Speech to Text</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% if not browser_whisper %}
+    <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+    {% endif %}
+</head>
+
+<body{% if browser_whisper %} data-whisper-worker="{{ url_for('static', filename='js/whisper-worker.js') }}"{% endif %}>
+
+    <header class="navbar">
+        <div class="brand">
+            <div class="logo">L</div>
+            <div>
+                <h2>LinguaLive AI</h2>
+                <p>{{ "Multilingual" if browser_whisper else "English" }} Speech Recognition</p>
+            </div>
+        </div>
+
+        <div id="connectionStatus" class="connection">
+            {{ "Audio stays in this browser" if browser_whisper else "Connecting..." }}
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>Live speech to text</h1>
+        </section>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <span>AI Model</span>
+                <h3 id="modelName">{{ "Whisper Small English" if browser_whisper else "Faster-Whisper" }}</h3>
+            </div>
+
+            <div class="info-card">
+                {% if browser_whisper %}
+                <label for="speechMode">Speech language</label>
+                <select id="speechMode">
+                    <option value="en" data-model-name="Whisper Small English">English</option>
+                    <option value="hi" data-model-name="Whisper Hindi">Hindi (हिन्दी)</option>
+                    <option value="hi-en" data-model-name="Whisper Hinglish">Hindi + English</option>
+                </select>
+                {% else %}
+                <span>Speech language</span>
+                <h3>English</h3>
+                {% endif %}
+            </div>
+
+            <div class="info-card">
+                <span>Recording Time</span>
+                <h3 id="timer">00:00</h3>
+            </div>
+        </div>
+
+        <section class="transcription-card">
+            <div class="card-header">
+                <h2>Live Transcription</h2>
+
+                <span id="status" class="status">
+                    Ready
+                </span>
+            </div>
+
+            <div class="microphone-area">
+                <div id="micIcon" class="microphone">
+                    &#127908;
+                </div>
+
+                <p id="micMessage">
+                    {{ "Load the speech model to begin." if browser_whisper else "Click Start Recording to begin" }}
+                </p>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn primary">
+                    {{ "Load speech model" if browser_whisper else "Start Recording" }}
+                </button>
+
+                <button id="stopBtn" class="btn danger" disabled>
+                    Stop Recording
+                </button>
+            </div>
+
+            <div class="output-section">
+                <label for="transcript">
+                    Transcribed Text
+                </label>
+
+                <textarea
+                    id="transcript" maxlength="10000"
+                    placeholder="Your transcription will appear here as you speak..."
+                ></textarea>
+
+                <div class="output-controls">
+                    <span id="wordCount">0 words</span>
+
+                    <div>
+                        <button id="saveBtn" class="btn primary" disabled>Save transcript</button>
+                        <button id="copyBtn" class="btn secondary">
+                            Copy
+                        </button>
+
+                        <button id="clearBtn" class="btn secondary">
+                            Clear
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p id="errorMessage" class="error-message" role="status"></p>
+        </section>
+
+        <section class="history transcription-card" aria-labelledby="history-heading">
+            <div class="card-header">
+                <h2 id="history-heading">Transcript history</h2>
+                <button id="historyRefresh" class="btn secondary">Refresh</button>
+            </div>
+            <p class="history-hint">Recordings save after processing. Your history is available in this browser.</p>
+            <p id="historyMessage" role="status"></p>
+            <ul id="historyList" class="history-list"></ul>
+        </section>
+    </main>
+
+    <footer>
+        LinguaLive AI | {{ "Whisper via Transformers.js" if browser_whisper else "Faster-Whisper" }}
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/history.js') }}"></script>
+    {% if browser_whisper %}
+    <script src="{{ url_for('static', filename='js/browser-whisper.js') }}"></script>
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/recorder.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+Flask>=3.1,<4
+Flask-SocketIO>=5.5,<6
+Flask-SQLAlchemy>=3.1,<4
+simple-websocket>=1.1,<2
+SQLAlchemy>=2.0,<2.1

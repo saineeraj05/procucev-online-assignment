@@ -1,0 +1,5 @@
+-r requirements-browser.txt
+faster-whisper>=1.2,<2
+numpy>=1.26,<3
+psycopg[binary]>=3.2,<4
+gunicorn>=23,<25; platform_system != "Windows"
